@@ -34,9 +34,10 @@ function formatMoney(n) {
 
 // --- Events (for GA4 later) ---
 function track(eventName, params = {}) {
-  // For now: log to console. Later, we’ll replace with gtag('event', ...)
-  console.log("[EVENT]", eventName, params);
+  gtag('event', eventName, params);
+  console.log("[GA4 EVENT FIRED]", eventName, params); // just for your visibility
 }
+
 
 // --- Header cart badge ---
 function renderHeaderCartCount() {
