@@ -34,9 +34,16 @@ function formatMoney(n) {
 
 // --- Events (for GA4 later) ---
 function track(eventName, params = {}) {
-  gtag('event', eventName, params);
-  console.log("[GA4 EVENT FIRED]", eventName, params); // just for your visibility
+  try {
+    if (typeof gtag === "function") {
+      gtag('event', eventName, params);
+    }
+    console.log("[GA4 EVENT FIRED]", eventName, params);
+  } catch (e) {
+    console.warn("GA4 track failed:", e);
+  }
 }
+
 
 
 // --- Header cart badge ---
